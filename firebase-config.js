@@ -2,10 +2,10 @@
 // Copy these values from Firebase Console > Project settings > Your apps.
 // Never put a service-account key or other private server credential here.
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_FIREBASE_WEB_APP_ID"
+  apiKey: "AIzaSyDFYeAf2wvrTY6hXTsU-b7MBFzak0SLRyo",
+  authDomain: "taintlock-1890.firebaseapp.com",
+  projectId: "taintlock-1890",
+  appId: "1:67305198530:web:4d4b4a135856671af63c5b"
 };
 
 export const isFirebaseConfigured = ["apiKey", "authDomain", "projectId", "appId"]
