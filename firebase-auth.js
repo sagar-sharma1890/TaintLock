@@ -12,6 +12,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
 
+const DEMO_EMAIL = "xyz@gmail.com";
+
+const isDemoEmail = (email) => String(email || "").trim().toLowerCase() === DEMO_EMAIL;
+const isDemoUser = (user) => isDemoEmail(user?.email);
+const canUsePrototype = (user) => Boolean(user && (user.emailVerified || isDemoUser(user)));
+
 async function startAuth() {
 const authPage = document.querySelector("[data-auth-page]");
 const protectedPage = document.querySelector("[data-protected-page]");
@@ -60,7 +66,7 @@ const friendlyError = (error) => {
     case "auth/wrong-password":
       return "The email or password is incorrect.";
     case "auth/too-many-requests":
-      return "Firebase temporarily blocked this request. Wait a while before trying again.";
+      return "Firebase temporarily rate-limited repeated requests. Wait before retrying. If you already submitted Create account, the account may exist even if the verification step failed; try Sign in once with the same email and password after the cooldown.";
     case "auth/network-request-failed":
       return "Firebase could not be reached. Check your connection and try again.";
     default:
@@ -98,7 +104,13 @@ const setMode = (nextMode) => {
 controls?.querySelectorAll("[data-auth-mode]").forEach((button) => {
   button.addEventListener("click", () => setMode(button.dataset.authMode));
 });
-forgotButton?.addEventListener("click", () => setMode("recovery"));
+forgotButton?.addEventListener("click", () => {
+  if (isDemoEmail(emailField?.value)) {
+    showStatus("Password reset is unavailable for the unverified demo address. Use the password chosen when the demo account was created.", "info");
+    return;
+  }
+  setMode("recovery");
+});
 backButton?.addEventListener("click", () => setMode("signin"));
 setMode("signin");
 
@@ -157,19 +169,26 @@ if (authPage) {
         creatingAccount = true;
         const credential = await createUserWithEmailAndPassword(auth, email, password);
         try {
-          await sendEmailVerification(credential.user, emailActionSettings("verified"));
+          if (!isDemoUser(credential.user)) {
+            await sendEmailVerification(credential.user, emailActionSettings("verified"));
+          }
         } finally {
           await signOut(auth);
         }
         setMode("signin");
         emailField.value = email;
-        showStatus("Account created. Check your inbox for the verification link, then sign in here.", "success");
+        showStatus(
+          isDemoEmail(email)
+            ? "Demo account created. This demo address does not receive email; sign in here with the password you chose."
+            : "Account created. Check your inbox for the verification link, then sign in here.",
+          "success"
+        );
       } else if (mode === "recovery") {
         await sendPasswordResetEmail(auth, email, emailActionSettings("reset"));
         showStatus("If an account exists for that address, Firebase sent a password reset link. Open it to choose a new password, then return here.", "success");
       } else {
         const credential = await signInWithEmailAndPassword(auth, email, password);
-        if (!credential.user.emailVerified) {
+        if (!credential.user.emailVerified && !isDemoUser(credential.user)) {
           let verificationError;
           try {
             await sendEmailVerification(credential.user, emailActionSettings("verified"));
@@ -193,7 +212,7 @@ if (authPage) {
   });
 
   onAuthStateChanged(auth, (user) => {
-    if (user?.emailVerified && !creatingAccount) {
+    if (canUsePrototype(user) && !creatingAccount) {
       window.location.replace("download.html");
     }
   });
@@ -204,7 +223,7 @@ if (protectedPage) {
   const signOutButton = document.getElementById("sign-out");
 
   onAuthStateChanged(auth, async (user) => {
-    if (!user || !user.emailVerified) {
+    if (!canUsePrototype(user)) {
       if (user) await signOut(auth).catch(() => {});
       window.location.replace("signin.html?verify=required");
       return;

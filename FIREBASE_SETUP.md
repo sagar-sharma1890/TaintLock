@@ -20,8 +20,10 @@ The app sends verification and password-reset emails with a continue URL back to
 
 From this folder, run `python -m http.server 8000` and open `http://localhost:8000/signin.html`.
 
-The sign-in page supports email/password sign-up, email verification, sign-in, and password reset. Firebase keeps the session in the browser until the user signs out.
+The sign-in page supports email/password sign-up, email verification, sign-in, and password reset. The exact demo address `xyz@gmail.com` skips email verification because it is not a deliverable mailbox; password reset is unavailable for that demo address. Firebase keeps the session in the browser until the user signs out.
 
 ## Authorization boundary
 
 The repository is a static HTML site. The download page checks Firebase Auth in browser code, but a static host still serves HTML and assets directly. Do not use this gate to protect private files or privileged server operations. Enforce access with a trusted backend and Firebase Security Rules for any Firebase data.
+
+The `xyz@gmail.com` exception is only a convenience for the shared prototype demo login. It does not grant an admin role, verify ownership of that email, or protect private resources. Anyone who can claim the address before the demo account is created could set its password, so create it once and share the password only with the demo team.

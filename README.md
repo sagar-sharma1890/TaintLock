@@ -77,7 +77,7 @@ To make AI-powered browser automation safer, more transparent, and user-controll
 This repository also includes the TaintLock website prototype:
 
 - `index.html`: landing page
-- `signin.html`: Firebase email/password sign-in, account creation, email verification, and password recovery
+- `signin.html`: Firebase email/password sign-in, account creation, email verification for regular accounts, and password recovery. The shared prototype demo address `xyz@gmail.com` skips verification; see `FIREBASE_SETUP.md` for its limits.
 - `download.html`: prototype extension page with a client-side session check
 
 ### Run locally
