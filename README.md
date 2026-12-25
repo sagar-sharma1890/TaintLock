@@ -77,13 +77,13 @@ To make AI-powered browser automation safer, more transparent, and user-controll
 This repository also includes the TaintLock website prototype:
 
 - `index.html`: landing page
-- `signin.html`: Supabase email/password sign-in, account creation, and password recovery
+- `signin.html`: Firebase email/password sign-in, account creation, email verification, and password recovery
 - `download.html`: prototype extension page with a client-side session check
 
 ### Run locally
 
 From the project folder, run `python -m http.server 8000` and open `http://localhost:8000`.
 
-### Supabase Auth
+### Firebase Auth
 
-See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) for project configuration and redirect URLs. `supabase-config.js` uses the browser-safe publishable key; never place a secret or `service_role` key in this static site. The download page's client-side session check is for the prototype and does not protect private files or privileged server operations.
+See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for project configuration and authorized domains. `firebase-config.js` contains the public Firebase Web App configuration; never place a service-account key in this static site. The download page's client-side session check is for the prototype and does not protect private files or privileged server operations.

@@ -12,9 +12,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="motion.js" defer></script>
 <script src="theme.js" defer></script>
-<script src="supabase-config.js?v=1" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" crossorigin="anonymous" defer></script>
-<script src="auth.js?v=1" defer></script>
+<script type="module" src="firebase-auth.js?v=1"></script>
 </head>
 <body>
 <header class="site-header" data-reveal="down">
@@ -35,7 +33,7 @@
       <ul class="auth-points">
         <li><span aria-hidden="true">✓</span> Email and password accounts</li>
         <li><span aria-hidden="true">✓</span> Email confirmation for new accounts</li>
-        <li><span aria-hidden="true">✓</span> Passwords handled securely by Supabase</li>
+        <li><span aria-hidden="true">✓</span> Passwords handled securely by Firebase Auth</li>
       </ul>
     </div>
     <section class="form" data-reveal data-reveal-delay="120" aria-labelledby="auth-title">
@@ -59,19 +57,8 @@
         <button class="forgot-password" id="back-to-signin" type="button" hidden>Back to sign in</button>
         <button class="btn form-submit" type="submit"><span id="auth-submit-label">Sign in</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
       </form>
-      <form id="password-reset-form" method="post" hidden>
-        <div class="form-field">
-          <label for="new-password">New password</label>
-          <input id="new-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
-        </div>
-        <div class="form-field">
-          <label for="confirm-password">Confirm new password</label>
-          <input id="confirm-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter it again">
-        </div>
-        <button class="btn form-submit" type="submit"><span>Update password</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
-      </form>
       <p class="form-message" id="auth-message" role="status" aria-live="polite" hidden></p>
-      <p class="form-note">Supabase Auth manages your account credentials. TaintLock never stores or logs your password.</p>
+      <p class="form-note">Firebase Auth manages your account credentials. TaintLock never stores or logs your password.</p>
     </section>
   </section>
 </main>
