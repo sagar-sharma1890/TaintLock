@@ -71,3 +71,19 @@ To make AI-powered browser automation safer, more transparent, and user-controll
 ---
 
 **TaintLock — Don't just detect data leaks. Stop unauthorized sharing.**
+
+## Static website prototype
+
+This repository also includes the TaintLock website prototype:
+
+- `index.html`: landing page
+- `signin.html`: Supabase email/password sign-in, account creation, and password recovery
+- `download.html`: prototype extension page with a client-side session check
+
+### Run locally
+
+From the project folder, run `python -m http.server 8000` and open `http://localhost:8000`.
+
+### Supabase Auth
+
+See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) for project configuration and redirect URLs. `supabase-config.js` uses the browser-safe publishable key; never place a secret or `service_role` key in this static site. The download page's client-side session check is for the prototype and does not protect private files or privileged server operations.

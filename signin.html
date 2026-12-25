@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b121c">
+<title>Sign in | TaintLock</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script>
+<script src="theme.js" defer></script>
+<script src="supabase-config.js?v=1" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" crossorigin="anonymous" defer></script>
+<script src="auth.js?v=1" defer></script>
+</head>
+<body>
+<header class="site-header" data-reveal="down">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="logo" href="index.html"><img src="logo.svg" width="34" height="34" alt=""><span>TaintLock</span></a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light</span></button>
+      <a class="nav-link nav-back" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+    </div>
+  </nav>
+</header>
+<main class="auth-main" data-auth-page>
+  <section class="wrap auth-layout">
+    <div class="auth-intro" data-reveal>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR TAINTLOCK ACCOUNT</p>
+      <h1>One small step toward a <span>safer browser.</span></h1>
+      <p class="hero-lede">Sign in to continue to the TaintLock browser prototype.</p>
+      <ul class="auth-points">
+        <li><span aria-hidden="true">✓</span> Email and password accounts</li>
+        <li><span aria-hidden="true">✓</span> Email confirmation for new accounts</li>
+        <li><span aria-hidden="true">✓</span> Passwords handled securely by Supabase</li>
+      </ul>
+    </div>
+    <section class="form" data-reveal data-reveal-delay="120" aria-labelledby="auth-title">
+      <div class="form-top"><span class="form-mark" aria-hidden="true">T</span><span class="demo-badge">ACCOUNT</span></div>
+      <h2 id="auth-title">Welcome to TaintLock</h2>
+      <p id="auth-description">Sign in to continue to the TaintLock browser prototype.</p>
+      <div class="auth-mode-controls" id="auth-mode-controls" role="group" aria-label="Account action">
+        <button type="button" class="auth-mode" data-auth-mode="signin" aria-pressed="true">Sign in</button>
+        <button type="button" class="auth-mode" data-auth-mode="signup" aria-pressed="false">Create account</button>
+      </div>
+      <form id="auth-form" method="post">
+        <div class="form-field">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label id="auth-password-label" for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+        </div>
+        <button class="forgot-password" id="forgot-password" type="button">Forgot password?</button>
+        <button class="forgot-password" id="back-to-signin" type="button" hidden>Back to sign in</button>
+        <button class="btn form-submit" type="submit"><span id="auth-submit-label">Sign in</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
+      </form>
+      <form id="password-reset-form" method="post" hidden>
+        <div class="form-field">
+          <label for="new-password">New password</label>
+          <input id="new-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        </div>
+        <div class="form-field">
+          <label for="confirm-password">Confirm new password</label>
+          <input id="confirm-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter it again">
+        </div>
+        <button class="btn form-submit" type="submit"><span>Update password</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
+      </form>
+      <p class="form-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+      <p class="form-note">Supabase Auth manages your account credentials. TaintLock never stores or logs your password.</p>
+    </section>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="logo logo-footer" href="index.html"><img src="logo.svg" width="28" height="28" alt=""><span>TaintLock</span></a><p>Hackathon prototype by Team Null Coders.</p></div></footer>
+</body>
+</html>

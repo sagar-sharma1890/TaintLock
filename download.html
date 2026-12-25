@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b121c">
+<title>Add to browser | TaintLock</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script>
+<script src="theme.js" defer></script>
+<script src="supabase-config.js?v=1" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" crossorigin="anonymous" defer></script>
+<script src="auth.js?v=1" defer></script>
+</head>
+<body>
+<header class="site-header" data-reveal="down">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="logo" href="index.html"><img src="logo.svg" width="34" height="34" alt=""><span>TaintLock</span></a>
+    <div class="nav-actions account-nav">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light</span></button>
+      <span class="account-email" id="current-user-email" aria-live="polite">Checking session…</span>
+      <button class="nav-link nav-button" id="sign-out" type="button" hidden>Sign out</button>
+    </div>
+  </nav>
+</header>
+<main data-protected-page hidden>
+  <section class="wrap download-hero">
+    <div class="download-copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> READY WHEN YOU ARE</p>
+      <h1>Add TaintLock to your <span>browser.</span></h1>
+      <p class="hero-lede">Bring privacy checks closer to the agent actions they are meant to protect.</p>
+      <a class="btn" id="chrome"><span>Add to browser</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+      <p class="store-note" id="msg" role="status">The browser store link will appear here when the build is published.</p>
+    </div>
+    <div class="download-panel" data-reveal data-reveal-delay="120">
+      <div class="download-panel-top"><span class="panel-icon" aria-hidden="true">T</span><div><span class="card-kicker">TAINTLOCK PROTOTYPE</span><h2>A little more context before data moves.</h2></div></div>
+      <div class="panel-rule"></div>
+      <div class="panel-detail"><span class="detail-label">Designed for</span><b>Supported browser agent actions</b></div>
+      <div class="panel-detail"><span class="detail-label">Prototype status</span><span class="prototype-status"><i></i> In development</span></div>
+      <p class="panel-footnote">What you can install depends on the current build and browser support.</p>
+    </div>
+  </section>
+  <section class="feature-section">
+    <div class="wrap spec">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">WHAT TAINTLOCK IS DESIGNED TO DO</p>
+        <h2>Privacy signals you can follow.</h2>
+        <p>Planned for the first prototype, on supported agent actions.</p>
+      </div>
+      <ul class="feature-grid">
+        <li data-reveal data-reveal-delay="0"><span class="feature-number">01</span><h3>Find private data</h3><p>Spot emails, phone numbers, and API key patterns.</p></li>
+        <li data-reveal data-reveal-delay="60"><span class="feature-number">02</span><h3>Track where it goes</h3><p>See the source, the agent’s action, and the destination.</p></li>
+        <li data-reveal data-reveal-delay="120"><span class="feature-number">03</span><h3>Rate the risk</h3><p>Mark actions as low, medium, high, or critical.</p></li>
+        <li data-reveal data-reveal-delay="180"><span class="feature-number">04</span><h3>Stop risky sharing</h3><p>Mask data, ask for approval, or block a transfer.</p></li>
+        <li data-reveal data-reveal-delay="240"><span class="feature-number">05</span><h3>Keep you informed</h3><p>See whether data was shared, blocked, or unverified.</p></li>
+        <li data-reveal data-reveal-delay="300"><span class="feature-number">06</span><h3>Give you a record</h3><p>Review an event history and a privacy receipt.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="logo logo-footer" href="index.html"><img src="logo.svg" width="28" height="28" alt=""><span>TaintLock</span></a><p>Hackathon prototype by Team Null Coders.</p></div></footer>
+<script src="config.js"></script>
+</body>
+</html>
