@@ -77,12 +77,25 @@ To make AI-powered browser automation safer, more transparent, and user-controll
 This repository also includes the TaintLock website prototype:
 
 - `index.html`: landing page
-- `signin.html`: Firebase email/password sign-in, account creation, email verification for regular accounts, and password recovery. The shared prototype demo address `xyz@gmail.com` skips verification; see `FIREBASE_SETUP.md` for its limits.
+- `signin.html`: Firebase email/password sign-in and the download-page guard are enabled; see `FIREBASE_SETUP.md`.
 - `download.html`: prototype extension page with a client-side session check
+- `extension/`: Chrome Manifest V3 prototype with per-site permissions, local pattern detection, a block/mask/allow prompt, and local event summaries
+- `extension-demo.html`: synthetic form page used to demonstrate the extension
 
 ### Run locally
 
 From the project folder, run `python -m http.server 8000` and open `http://localhost:8000`.
+
+### Load the Chrome extension demo
+
+1. Start the local website server on port `8000`.
+2. In Chrome, open `chrome://extensions/` and enable **Developer mode**.
+3. Select **Load unpacked** and choose the project's `extension` folder.
+4. Open an HTTP or HTTPS website in Chrome and click the TaintLock toolbar icon.
+5. Select **Enable protection on this site** and grant that site-specific permission in Chrome.
+6. Submit a supported form with synthetic data to see the decision prompt. The local demo page is `http://localhost:8000/extension-demo.html`.
+
+Protection runs only on sites you enable. The extension checks ordinary form submissions for email, phone, and API-key patterns. It stores signal categories, source/destination hostnames, risk, and decisions in `chrome.storage.local`; it does not send raw field values to a backend. Custom JavaScript network requests, browser-internal pages, and every possible agent action are outside this first slice. The backend and full dashboard are not connected yet.
 
 ### Firebase Auth
 

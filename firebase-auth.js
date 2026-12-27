@@ -1,17 +1,7 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
-  browserLocalPersistence,
-  createUserWithEmailAndPassword,
-  getAuth,
-  onAuthStateChanged,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  setPersistence,
-  signInWithEmailAndPassword,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
 
+// Set to false only when you need a temporary local preview without sign-in.
+const AUTH_REQUIRED = true;
 const DEMO_EMAIL = "xyz@gmail.com";
 
 const isDemoEmail = (email) => String(email || "").trim().toLowerCase() === DEMO_EMAIL;
@@ -73,6 +63,50 @@ const friendlyError = (error) => {
       return error?.message || "Account access failed. Please try again.";
   }
 };
+
+if (!AUTH_REQUIRED) {
+  if (authPage) {
+    controls.hidden = true;
+    emailField.closest(".form-field").hidden = true;
+    passwordField.closest(".form-field").hidden = true;
+    emailField.required = false;
+    passwordField.required = false;
+    emailField.autocomplete = "off";
+    passwordField.autocomplete = "off";
+    forgotButton.hidden = true;
+    backButton.hidden = true;
+    title.textContent = "Preview access";
+    description.textContent = "Authentication is temporarily off while the site is in preview.";
+    submitLabel.textContent = "Sign in";
+    const badge = authPage.querySelector(".demo-badge");
+    if (badge) badge.textContent = "PREVIEW";
+    authForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      window.location.assign("download.html");
+    });
+    showStatus("Preview mode is on. Click Sign in to open the download page.", "info");
+  }
+
+  if (protectedPage) {
+    document.getElementById("current-user-email").textContent = "Preview mode";
+    document.getElementById("sign-out").hidden = true;
+    protectedPage.hidden = false;
+  }
+  return;
+}
+
+const { initializeApp } = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js");
+const {
+  browserLocalPersistence,
+  createUserWithEmailAndPassword,
+  getAuth,
+  onAuthStateChanged,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  setPersistence,
+  signInWithEmailAndPassword,
+  signOut
+} = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js");
 
 let mode = "signin";
 let creatingAccount = false;

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b121c">
+  <title>Extension demo | TaintLock</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="motion.js" defer></script>
+  <script src="theme.js?v=6" defer></script>
+  <script src="extension-demo.js" defer></script>
+  <style>
+    .demo-main { padding-top: 68px; padding-bottom: 80px; }
+    .demo-intro { max-width: 720px; margin-bottom: 34px; }
+    .demo-intro h1 { font-size: clamp(38px, 5vw, 58px); }
+    .demo-intro h1 span { display: inline; }
+    .demo-panel { max-width: 760px; padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+    .demo-form { display: grid; gap: 20px; }
+    .demo-field { display: grid; gap: 7px; }
+    .demo-field label { color: var(--ink); font-size: 12px; font-weight: 750; }
+    .demo-field small { color: var(--quiet); font-size: 11px; }
+    .demo-field input, .demo-field select, .demo-field textarea { width: 100%; min-height: 47px; padding: 12px 13px; border: 1px solid #344557; border-radius: 8px; background: #0e1825; color: var(--ink); font: inherit; font-size: 12px; }
+    .demo-field textarea { min-height: 138px; resize: vertical; }
+    [data-theme="light"] .demo-field input, [data-theme="light"] .demo-field select, [data-theme="light"] .demo-field textarea { border-color: #d8dbd1; background: #fffefa; }
+    .demo-field input:focus, .demo-field select:focus, .demo-field textarea:focus { border-color: #69b2c3; outline: 0; box-shadow: 0 0 0 3px rgba(88, 167, 187, .14); }
+    .demo-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .demo-actions .btn { min-height: 46px; font-size: 12px; }
+    .demo-secondary { min-height: 44px; padding: 0 17px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; }
+    .demo-secondary:hover { border-color: var(--forest); }
+    .demo-status { min-height: 24px; margin: 0; color: var(--muted); font-size: 12px; }
+    .demo-status[data-kind="success"] { color: var(--green); }
+    .demo-status[data-kind="error"] { color: var(--red); }
+    .demo-privacy { margin-top: 22px; padding: 14px 16px; border: 1px solid rgba(141, 203, 160, .26); border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: 11px; }
+    @media (max-width: 700px) { .demo-main { padding-top: 46px; } .demo-actions > * { width: 100%; } }
+  </style>
+</head>
+<body>
+<header class="site-header" data-reveal="down">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img src="logo.svg" width="34" height="34" alt=""><span>TaintLock</span></a>
+    <nav class="nav-actions account-nav" aria-label="Main navigation">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><span class="theme-icon" aria-hidden="true"><span class="theme-glyph theme-moon">☾</span><span class="theme-glyph theme-sun">☼</span></span><span class="theme-label">Light</span></button>
+      <a class="nav-link nav-back" href="download.html"><span aria-hidden="true">←</span> Back to setup</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap demo-main">
+  <section class="demo-intro" data-reveal>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> CHROME EXTENSION · LOCAL DEMO</p>
+    <h1>See TaintLock <span>make a decision.</span></h1>
+    <p class="hero-lede">Try a supported form action with synthetic data. The extension scans locally, shows a risk level, and lets you block, mask, or allow the demo action.</p>
+  </section>
+  <section class="demo-panel" data-reveal data-reveal-delay="100" aria-labelledby="demo-form-title">
+    <p class="eyebrow">SUPPORTED ACTION · FORM SUBMIT</p>
+    <h2 id="demo-form-title">Agent action preview</h2>
+    <form class="demo-form" data-taintlock-local-demo>
+      <div class="demo-field">
+        <label for="demo-destination">Intended destination</label>
+        <select id="demo-destination" name="destination">
+          <option value="hotel">Hotel booking demo</option>
+          <option value="unverified">Unverified demo site</option>
+        </select>
+      </div>
+      <div class="demo-field">
+        <label for="demo-action">What the agent is about to send</label>
+        <textarea id="demo-action" name="action" placeholder="Use synthetic examples only. Try the sample button below."></textarea>
+        <small>This local page never submits or transmits the form, even if the extension is not loaded.</small>
+      </div>
+      <div class="demo-actions">
+        <button class="btn" type="submit"><span>Review action</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
+        <button class="demo-secondary" id="load-sample" type="button">Load synthetic sample</button>
+      </div>
+      <p class="demo-status" data-demo-status role="status" aria-live="polite">Load the TaintLock extension in Chrome, then review an action.</p>
+    </form>
+    <p class="demo-privacy">Local-only demo: raw field values stay in this page. The extension saves only detected categories, risk level, and your decision.</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="logo logo-footer" href="index.html"><img src="logo.svg" width="28" height="28" alt=""><span>TaintLock</span></a><p>Hackathon prototype by Team Null Coders.</p></div></footer>
+</body>
+</html>

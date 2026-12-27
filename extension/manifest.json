@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "TaintLock Demo",
+  "version": "0.1.0",
+  "description": "A per-site Chrome demo of TaintLock form checks and user decisions.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "TaintLock Demo",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  }
+}

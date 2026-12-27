@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaintLock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="topline">
+      <div class="mark" aria-hidden="true">T</div>
+      <div>
+        <h1>TaintLock</h1>
+        <p class="subtitle">Chrome · per-site protection</p>
+      </div>
+      <span class="state-dot" aria-label="Extension ready"></span>
+    </header>
+    <section class="site-control" aria-labelledby="site-heading">
+      <p class="kicker">CURRENT WEBSITE</p>
+      <h2 id="site-heading">Checking current site…</h2>
+      <p id="site-description">TaintLock only checks sites you enable.</p>
+      <button class="site-button" id="site-access-button" type="button" disabled>Checking access…</button>
+      <p class="site-status" id="site-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="kicker">WHAT IT CHECKS</p>
+      <h2 id="summary-title">Supported form submissions</h2>
+      <p>Looks for email, phone, and API-key patterns when a form is submitted. It does not inspect custom network requests.</p>
+      <a href="http://localhost:8000/extension-demo.html" target="_blank" rel="noreferrer">Open the synthetic demo page <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="history" aria-labelledby="history-title">
+      <div class="history-heading">
+        <h2 id="history-title">Recent activity</h2>
+        <span id="event-count">0 events</span>
+      </div>
+      <p class="empty" id="empty-state">No protected form actions yet.</p>
+      <ol id="event-list" aria-live="polite"></ol>
+    </section>
+    <p class="privacy-note">Form values stay on the website. The activity list stores only signal types, site, risk, and decision.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
