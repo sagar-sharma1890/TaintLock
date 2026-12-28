@@ -63,6 +63,7 @@ For a guided local example, open `http://localhost:8000/extension-demo.html`. Th
 ├── extension-demo.html        Local synthetic form demo
 ├── extension/                 Chrome Manifest V3 extension
 ├── screenshots/               README screenshots
+├── assets/                     GitHub social preview artwork
 ├── firebase-auth.js           Sign-in and session handling
 ├── firebase-config.js         Public Firebase web app configuration
 ├── FIREBASE_SETUP.md          Firebase setup notes
