@@ -1,102 +1,80 @@
-# TaintLock 🔐
+# TaintLock
 
-### Your AI Agent. Your Data. Your Control.
+**Your AI agent. Your data. Your control.**
 
-TaintLock is an AI-powered privacy firewall for browser agents, designed to detect sensitive data, track where it goes, and help prevent unauthorized sharing.
+TaintLock is a hackathon prototype exploring privacy controls for browser agents. Its current Chrome extension checks supported form submissions on sites the user enables, then lets the user review a detected risk before the form continues.
 
-As AI agents interact with websites and perform tasks on behalf of users, sensitive information can be exposed without the user's knowledge. TaintLock aims to provide a security layer that monitors these interactions and helps users stay in control of their data.
+## Screenshots
 
-## 🚨 The Problem
+The screenshots below use synthetic example data.
 
-AI browser agents can interact with websites, access user information, and perform actions automatically. However, users may not always know:
+### Website
 
-- What sensitive information an agent accesses.
-- Where that information is being sent.
-- Whether a website or instruction is attempting to expose private data.
-- When an action should be blocked or require user approval.
+![TaintLock website landing page](screenshots/website-home.png)
 
-## 💡 Our Solution
+### Chrome extension popup
 
-TaintLock acts as a privacy and security layer between AI browser agents and websites.
+![TaintLock extension popup with per-site protection and a local activity summary](screenshots/extension-popup.png)
 
-It aims to detect sensitive information, track its movement, evaluate potential risks, and prevent unauthorized data exposure.
+### Form protection review
 
-## ✨ Core Features (MVP)
+![TaintLock review dialog showing detected categories and block, mask, and allow choices](screenshots/protection-review.png)
 
-- **Sensitive Data Detection:** Identify emails, phone numbers, and API-key patterns.
-- **Data Flow Tracking:** Track the source, agent action, and intended destination of sensitive data.
-- **Risk Assessment:** Classify potentially unsafe actions as Low, Medium, High, or Critical.
-- **Protection Controls:** Mask sensitive values, request user approval, or block risky transfers.
-- **Privacy Notifications:** Inform users about detected, blocked, shared, or unverified data activity.
-- **Security Dashboard:** Display monitored events and generate session-level privacy reports.
+## What works in this MVP
 
-## ⚙️ Planned Technology Stack
+- Chrome Manifest V3 extension with **per-site access**. Protection runs only on a site the user enables.
+- Form-submit checks for email, phone, and API-key patterns.
+- A review dialog with block, mask, and allow actions when supported patterns are found.
+- Local activity summaries that store signal categories, source and destination hostnames, risk, and the chosen action. Raw form values are not sent to a TaintLock backend or written to the activity list.
+- Static website pages for the product overview, sign-in, setup instructions, and a synthetic form demo.
+- Light and dark themes with animated theme switching.
 
-| Component | Technology |
-|---|---|
-| Browser Extension | TypeScript, Chrome Manifest V3 |
-| Backend | Python, FastAPI |
-| Frontend Dashboard | React |
-| Detection | Regex, optional Microsoft Presidio |
-| Database | SQLite |
+## Project status and limits
 
-## 🏗️ Project Architecture
+The extension currently covers supported form submissions on enabled sites. It does not inspect custom JavaScript network requests or every action performed inside an AI agent. The backend security service and a full activity dashboard have not been built or connected yet. The website and extension are a demonstrable first slice of the larger project.
 
-TaintLock is planned around three main components:
+## Run the website locally
 
-1. **Browser Extension:** Monitors supported browser-agent interactions.
-2. **Backend Security Engine:** Detects sensitive data and evaluates risk.
-3. **Dashboard:** Displays security events, decisions, and privacy reports.
+From the project folder, start a static server:
 
-## 🚀 Project Status
+```bash
+python -m http.server 8000
+```
 
-**Currently in development.**
+Open [http://localhost:8000](http://localhost:8000).
 
-We are focusing on building a functional MVP that demonstrates sensitive-data detection, risk evaluation, and protection against unauthorized data transfers in a controlled browser-agent workflow.
+## Load the Chrome extension
 
-## 🔒 Privacy & Security
+1. In Chrome, open `chrome://extensions/` and switch on **Developer mode**.
+2. Choose **Load unpacked** and select this repository's `extension` folder.
+3. Open an HTTP or HTTPS website and choose the TaintLock toolbar icon.
+4. Select **Enable protection on this site** and grant Chrome access for that site.
+5. Submit a supported form with synthetic data to review the block, mask, and allow choices.
 
-TaintLock is designed with a local-first approach wherever practical. The project aims to minimize sensitive-data storage and avoid exposing actual private values in logs.
+For a guided local example, open `http://localhost:8000/extension-demo.html`. The page uses synthetic sample data and does not send the form values. The extension's activity log is stored in `chrome.storage.local` in the current Chrome profile.
 
-Protection is limited to supported and monitored workflows; it does not claim to inspect every internal AI operation or network request.
+## Repository layout
 
-## 👥 Team
+```text
+.
+├── index.html                 Product landing page
+├── signin.html                Firebase email/password sign-in
+├── download.html              Extension setup page
+├── extension-demo.html        Local synthetic form demo
+├── extension/                 Chrome Manifest V3 extension
+├── screenshots/               README screenshots
+├── firebase-auth.js           Sign-in and session handling
+├── firebase-config.js         Public Firebase web app configuration
+├── FIREBASE_SETUP.md          Firebase setup notes
+├── style.css                  Website styles
+├── theme.js                   Theme selection and transition
+└── motion.js                  Scroll reveal behavior
+```
 
-Built by a team of students passionate about AI, software development, and cybersecurity.
+## Authentication
 
-## 🎯 Vision
+Firebase email/password authentication is enabled for the sign-in and setup pages. Review [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for the configuration and authorized-domain notes. The download-page session check is client-side and is suitable for this prototype; it is not server-side authorization for private files or privileged operations.
 
-To make AI-powered browser automation safer, more transparent, and user-controlled.
+## Team
 
----
-
-**TaintLock — Don't just detect data leaks. Stop unauthorized sharing.**
-
-## Static website prototype
-
-This repository also includes the TaintLock website prototype:
-
-- `index.html`: landing page
-- `signin.html`: Firebase email/password sign-in and the download-page guard are enabled; see `FIREBASE_SETUP.md`.
-- `download.html`: prototype extension page with a client-side session check
-- `extension/`: Chrome Manifest V3 prototype with per-site permissions, local pattern detection, a block/mask/allow prompt, and local event summaries
-- `extension-demo.html`: synthetic form page used to demonstrate the extension
-
-### Run locally
-
-From the project folder, run `python -m http.server 8000` and open `http://localhost:8000`.
-
-### Load the Chrome extension demo
-
-1. Start the local website server on port `8000`.
-2. In Chrome, open `chrome://extensions/` and enable **Developer mode**.
-3. Select **Load unpacked** and choose the project's `extension` folder.
-4. Open an HTTP or HTTPS website in Chrome and click the TaintLock toolbar icon.
-5. Select **Enable protection on this site** and grant that site-specific permission in Chrome.
-6. Submit a supported form with synthetic data to see the decision prompt. The local demo page is `http://localhost:8000/extension-demo.html`.
-
-Protection runs only on sites you enable. The extension checks ordinary form submissions for email, phone, and API-key patterns. It stores signal categories, source/destination hostnames, risk, and decisions in `chrome.storage.local`; it does not send raw field values to a backend. Custom JavaScript network requests, browser-internal pages, and every possible agent action are outside this first slice. The backend and full dashboard are not connected yet.
-
-### Firebase Auth
-
-See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for project configuration and authorized domains. `firebase-config.js` contains the public Firebase Web App configuration; never place a service-account key in this static site. The download page's client-side session check is for the prototype and does not protect private files or privileged server operations.
+Built by Team Null Coders for a hackathon project.
